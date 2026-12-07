@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عَضُد | العيادة الرقمية المدرسية</title>
+  <style>    :root{
+      --bg:#f7f9ff;
+      --bg-soft:#eef4ff;
+      --surface:#ffffff;
+      --surface-2:#f9fbff;
+      --text:#000;
+      --muted:#000;
+      --primary:#b39df3;
+      --primary-dark:#9178e6;
+      --secondary:#cfe8ff;
+      --secondary-dark:#a9d2fb;
+      --line:#dfe8f7;
+      --shadow:0 14px 40px rgba(145,120,230,.12);
+      --hero:linear-gradient(135deg,#b7a3f5 0%, #cfe8ff 58%, #eef7ff 100%);
+      --accent:linear-gradient(135deg,#b39df3 0%, #b9dcff 100%);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Tahoma", Arial, sans-serif;
+      line-height:1.9;
+      color:#000;
+      background:
+        radial-gradient(circle at top right, rgba(179,157,243,.18), transparent 28%),
+        radial-gradient(circle at bottom left, rgba(169,210,251,.20), transparent 26%),
+        linear-gradient(180deg,#fbfcff 0%, #f2f7ff 100%);
+    }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:10;
+      backdrop-filter:blur(14px);
+      background:rgba(247,249,255,.86);
+      border-bottom:1px solid rgba(214,225,244,.75);
+    }
+
+    header{
+      max-width:1180px;
+      margin:auto;
+      padding:16px 20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .brand-badge{
+      width:52px;
+      height:52px;
+      border-radius:18px;
+      background:var(--accent);
+      color:#000;
+      display:grid;
+      place-items:center;
+      font-size:26px;
+      font-weight:bold;
+      box-shadow:var(--shadow);
+    }
+
+    .brand strong{display:block;font-size:25px}
+    .brand small{display:block;color:#000}
+
+    nav{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    nav button{
+      border:1px solid #dde7f5;
+      background:#ffffffc9;
+      color:#000;
+      border-radius:999px;
+      padding:9px 14px;
+      font:inherit;
+      cursor:pointer;
+      transition:.25s ease;
+    }
+
+    nav button:hover, nav button.active{
+      background:var(--accent);
+      color:#000;
+      border-color:transparent;
+      transform:translateY(-1px);
+    }
+
+    main{max-width:1180px;margin:auto;padding:28px 20px 40px}
+
+    .notice{
+      background:linear-gradient(135deg,#fcfdff,#eff6ff);
+      border:1px solid #dbe8fa;
+      color:#000;
+      padding:14px 16px;
+      border-radius:18px;
+      font-size:13px;
+      margin-bottom:22px;
+      box-shadow:0 10px 28px rgba(169,210,251,.10);
+    }
+
+    .hero{
+      position:relative;
+      overflow:hidden;
+      background:var(--hero);
+      border-radius:34px;
+      padding:40px 34px;
+      box-shadow:0 22px 60px rgba(151,186,241,.20);
+      color:#000;
+      isolation:isolate;
+    }
+
+    .hero::before,
+    .hero::after{
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      background:rgba(255,255,255,.18);
+      z-index:-1;
+      filter:blur(2px);
+    }
+    .hero::before{width:220px;height:220px;left:-40px;bottom:-80px}
+    .hero::after{width:180px;height:180px;top:-40px;right:-30px}
+
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:rgba(255,255,255,.22);
+      border:1px solid rgba(255,255,255,.25);
+      padding:7px 14px;
+      border-radius:999px;
+      font-size:13px;
+      margin-bottom:14px;
+    }
+
+    .hero h1{font-size:66px;margin:0;line-height:1.15}
+    .hero h2{font-size:28px;margin:6px 0 10px}
+    .hero p{max-width:760px;margin:10px 0}
+
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+
+    .btn{
+      border:0;
+      font:inherit;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      border-radius:16px;
+      padding:12px 18px;
+      transition:.25s ease;
+    }
+
+    .btn-primary{background:#fff;color:#000;font-weight:bold}
+    .btn-secondary{background:rgba(255,255,255,.17);color:#000;border:1px solid rgba(255,255,255,.35)}
+    .btn-soft{background:var(--accent);color:#000;box-shadow:var(--shadow)}
+    .btn-muted{background:#eaf3ff;color:#000}
+
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.03)}
+
+    .section-title{margin:26px 0 8px;font-size:28px;color:#000}
+    .section-sub{color:#000;margin:0 0 18px}
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:18px;
+      margin:20px 0;
+    }
+
+    .card{
+      background:rgba(255,255,255,.88);
+      border:1px solid rgba(238,212,236,.9);
+      border-radius:24px;
+      padding:22px;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(6px);
+    }
+
+    .card h3{margin:8px 0 6px;color:#000}
+    .card p{margin:0;color:#000;font-size:14px}
+
+    .symbol{
+      width:54px;height:54px;border-radius:18px;
+      display:grid;place-items:center;
+      font-size:27px;
+      background:linear-gradient(135deg,#f3efff,#ebf6ff);
+      color:#000;
+      box-shadow:inset 0 0 0 1px #dfe7f8;
+    }
+
+    .highlight-box{
+      background:linear-gradient(135deg,#fcfcff,#f2f8ff);
+      border:1px dashed #d8e5f6;
+      border-radius:22px;
+      padding:22px;
+    }
+
+    .section{display:none}
+    .section.active{display:block;animation:fade .25s ease}
+    @keyframes fade{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+    .formcard{max-width:720px;margin:auto}
+    label{display:block;font-weight:bold;margin-top:14px;margin-bottom:6px;color:#000}
+    input,select,textarea{
+      width:100%;
+      font:inherit;
+      padding:12px 14px;
+      border:1px solid #dbe6f6;
+      border-radius:16px;
+      background:#fff;
+      color:#000;
+      transition:.2s ease;
+    }
+    input:focus,select:focus,textarea:focus{
+      outline:none;
+      border-color:#aac9fb;
+      box-shadow:0 0 0 4px rgba(169,210,251,.20);
+    }
+    textarea{min-height:100px;resize:vertical}
+
+    .muted{color:#000;font-size:14px}
+    .success{color:#000;font-weight:bold;margin-top:12px;display:block}
+
+    details{
+      background:rgba(255,255,255,.88);
+      border:1px solid #dce6f6;
+      border-radius:18px;
+      padding:16px 18px;
+      margin:12px 0;
+      box-shadow:var(--shadow);
+    }
+    summary{cursor:pointer;font-weight:bold;color:#000}
+
+    #stats .card{
+      text-align:center;
+      background:linear-gradient(180deg,#fff,#f6faff);
+    }
+
+    .stat{
+      font-size:42px;
+      font-weight:bold;
+      color:#000;
+      line-height:1.2;
+      margin-bottom:6px;
+    }
+
+    .record{
+      border-bottom:1px solid #f0dfee;
+      padding:14px 0;
+      overflow-wrap:anywhere;
+    }
+    .record:last-child{border-bottom:0}
+    .record p{margin:0 0 10px;color:#000}
+
+    footer{
+      text-align:center;
+      color:#000;
+      padding:14px 16px 30px;
+      font-size:13px;
+    }
+
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+    .chip{
+      background:#fff;
+      border:1px solid #dbe6f6;
+      color:#000;
+      padding:7px 12px;
+      border-radius:999px;
+      font-size:13px;
+    }
+
+    button:focus-visible,a:focus-visible,summary:focus-visible{
+      outline:3px solid rgba(169,210,251,.55);
+      outline-offset:3px;
+    }
+
+    @media (max-width:720px){
+      .hero{padding:30px 22px;border-radius:28px}
+      .hero h1{font-size:50px}
+      .hero h2{font-size:24px}
+      .section-title{font-size:24px}
+      .brand strong{font-size:22px}
+    }
+  
+/* Black typography across the entire interface */
+body, body * { color: #000 !important; }
+input::placeholder, textarea::placeholder { color: #000; opacity: .65; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <header>
+      <div class="brand">
+        <div class="brand-badge">ع</div>
+        <div>
+          <strong>عَضُد</strong>
+          <small>العيادة الرقمية المدرسية | الثانوية السابعة بالطائف</small>
+        </div>
+      </div>
+      <nav>
+        <button class="active" onclick="show('home',this)">الرئيسية</button>
+        <button onclick="show('support',this)">الدعم</button>
+        <button onclick="show('booking',this)">التدريب</button>
+        <button onclick="show('volunteer',this)">الفريق</button>
+        <button onclick="show('library',this)">المكتبة</button>
+        <button onclick="show('admin',this)">المتابعة</button>
+      </nav>
+    </header>
+  </div>
+
+  <main>
+    <div class="notice">نموذج أولي للعرض والتحكيم — البيانات تجريبية وتُحفظ في هذا المتصفح فقط. لا تُكتب بيانات شخصية أو كلمات مرور.</div>
+
+    <section id="home" class="section active">
+      <div class="hero">
+        <span class="tag">✦ مبادرة تطوعية للتمكين الرقمي</span>
+        <h1>عَضُد</h1>
+        <h2>العيادة الرقمية المدرسية</h2>
+        <p>﴿سَنَشُدُّ عَضُدَكَ بِأَخِيكَ﴾</p>
+        <p><strong>نتساند لنتمكّن... ونتمكّن لنرتقي.</strong></p>
+        <p>منصة مدرسية لدعم الطالبات تقنيًا، وتقديم جلسات تدريبية، وتنظيم الفريق التطوعي، مع مكتبة رقمية ولوحة متابعة للأثر.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="show('support', null)">اطلبي الدعم التقني</button>
+          <button class="btn btn-secondary" onclick="show('library', null)">تصفحي المكتبة الرقمية</button>
+        </div>
+        <div class="chips">
+          <span class="chip">طالبات المدرسة</span>
+          <span class="chip">معلمات التقنية الرقمية</span>
+          <span class="chip">تكافؤ الفرص</span>
+          <span class="chip">تمكين رقمي</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">خدمات منصة عَضُد</h2>
+      <p class="section-sub">حلول تقنية منظمة داخل المدرسة بهوية أكثر عصرية وناعمة.</p>
+
+      <div class="grid">
+        <div class="card">
+          <div class="symbol">⌘</div>
+          <h3>الدعم التقني</h3>
+          <p>حل صعوبات الحسابات والمنصات والتطبيقات بطريقة ميسرة وآمنة.</p>
+          <div style="margin-top:14px"><button class="btn btn-soft" onclick="show('support', null)">طلب مساعدة</button></div>
+        </div>
+
+        <div class="card">
+          <div class="symbol">◷</div>
+          <h3>جلسات التدريب</h3>
+          <p>حجز جلسة تدريبية أو استخدام منظم لمعمل الحاسب وفق المواعيد المتاحة.</p>
+          <div style="margin-top:14px"><button class="btn btn-soft" onclick="show('booking', null)">طلب موعد</button></div>
+        </div>
+
+        <div class="card">
+          <div class="symbol">♡</div>
+          <h3>الفريق التطوعي</h3>
+          <p>مشاركة معلمات التقنية الرقمية والطالبات المتطوعات في نشر الخبرة والدعم.</p>
+          <div style="margin-top:14px"><button class="btn btn-soft" onclick="show('volunteer', null)">انضمي للفريق</button></div>
+        </div>
+
+        <div class="card">
+          <div class="symbol">▤</div>
+          <h3>المكتبة الرقمية</h3>
+          <p>شروحات مختصرة وحلول عملية تساعد على التعلم الذاتي واستمرار الأثر.</p>
+          <div style="margin-top:14px"><button class="btn btn-soft" onclick="show('library', null)">عرض المكتبة</button></div>
+        </div>
+      </div>
+
+      <div class="highlight-box">
+        <h3 style="margin-top:0;color:#56639b">فكرة المبادرة باختصار</h3>
+        <p style="margin-bottom:0;color:#667896">تسهم «عَضُد» في تقليص الفجوة الرقمية بين الطالبات من خلال الدعم والتدريب والإرشاد التقني داخل المدرسة، مع استثمار الموارد المتاحة وتفعيل دور معلمات التقنية الرقمية والطالبات المتطوعات.</p>
+      </div>
+    </section>
+
+    <section id="support" class="section">
+      <div class="card formcard">
+        <h2 class="section-title" style="margin-top:0">طلب دعم تقني</h2>
+        <p class="muted">خصصت هذه الصفحة للطلبات التجريبية الخاصة بالعرض والتحكيم.</p>
+        <form data-type="دعم">
+          <label>رمز تجريبي للطالبة</label>
+          <input name="code" placeholder="مثال: طالبة 01" required maxlength="40">
+
+          <label>نوع التحدي</label>
+          <select name="topic" required>
+            <option>عدم توفر جهاز</option>
+            <option>عدم توفر الإنترنت</option>
+            <option>إنشاء حساب تعليمي</option>
+            <option>مشكلة في الدخول إلى منصة</option>
+            <option>استخدام تطبيق أو إنجاز مشروع</option>
+            <option>أخرى</option>
+          </select>
+
+          <label>وصف مختصر دون بيانات شخصية</label>
+          <textarea name="note" maxlength="300"></textarea>
+
+          <button class="btn btn-soft" type="submit">إرسال الطلب</button>
+          <span class="success" aria-live="polite"></span>
+        </form>
+      </div>
+    </section>
+
+    <section id="booking" class="section">
+      <div class="card formcard">
+        <h2 class="section-title" style="margin-top:0">طلب جلسة تدريبية</h2>
+        <p class="muted">المواعيد المقترحة تنسق مع معلمات التقنية الرقمية وإدارة المدرسة.</p>
+        <form data-type="تدريب">
+          <label>رمز تجريبي للطالبة</label>
+          <input name="code" required maxlength="40">
+
+          <label>مجال التدريب</label>
+          <select name="topic">
+            <option>مهارات الحاسب الأساسية</option>
+            <option>استخدام المنصات التعليمية</option>
+            <option>إنجاز المشاريع الرقمية</option>
+            <option>البرمجة والتطبيقات</option>
+            <option>استخدام أجهزة المعمل</option>
+          </select>
+
+          <label>الوقت المقترح</label>
+          <select name="note">
+            <option>حصة النشاط</option>
+            <option>حصة الانتظار بعد التنسيق</option>
+            <option>موعد تحدده المعلمة</option>
+          </select>
+
+          <button class="btn btn-soft" type="submit">إرسال الطلب</button>
+          <span class="success" aria-live="polite"></span>
+        </form>
+      </div>
+    </section>
+
+    <section id="volunteer" class="section">
+      <div class="card formcard">
+        <h2 class="section-title" style="margin-top:0">انضمي لفريق عَضُد</h2>
+        <p class="muted">للمشاركة التطوعية من الطالبات ومعلمات التقنية الرقمية.</p>
+        <form data-type="تطوع">
+          <label>رمز تجريبي</label>
+          <input name="code" required maxlength="40">
+
+          <label>الفئة</label>
+          <select name="topic">
+            <option>طالبة متطوعة</option>
+            <option>معلمة تقنية رقمية</option>
+          </select>
+
+          <label>المهارات التي يمكنك مشاركتها</label>
+          <textarea name="note" maxlength="300" required></textarea>
+
+          <button class="btn btn-soft" type="submit">تسجيل تجريبي</button>
+          <span class="success" aria-live="polite"></span>
+        </form>
+      </div>
+    </section>
+
+    <section id="library" class="section">
+      <h2 class="section-title">المكتبة الرقمية</h2>
+      <p class="section-sub">إجابات سريعة وشروحات تقنية مبسطة لدعم التعلم الذاتي.</p>
+
+      <details>
+        <summary>إنشاء حساب تعليمي بطريقة آمنة</summary>
+        <p>استخدمي الرابط الرسمي للمنصة، واختاري إنشاء حساب إذا كان التسجيل متاحًا. استخدمي البريد المعتمد من المدرسة، واحتفظي بكلمة المرور لنفسك.</p>
+      </details>
+      <details>
+        <summary>نسيت كلمة المرور</summary>
+        <p>اختاري «نسيت كلمة المرور» من الموقع الرسمي واتبعي خطوات التحقق. لا تشاركي رمز التحقق مع أي شخص، وراجعي المعلمة عند تعذر الاستعادة.</p>
+      </details>
+      <details>
+        <summary>ماذا أفعل إذا لم يتوفر جهاز أو إنترنت؟</summary>
+        <p>اطلبي موعدًا من معلمة التقنية لاستخدام المعمل في وقت منسق، وجهزي قائمة بالمهام المطلوبة مسبقًا للاستفادة من الوقت.</p>
+      </details>
+      <details>
+        <summary>حفظ وتسليم المشاريع الرقمية</summary>
+        <p>احفظي الملف باسم واضح، وتحققي من الصيغة المطلوبة، ثم ارفعيه في المنصة الرسمية وتابعي ظهور رسالة تأكيد التسليم.</p>
+      </details>
+      <details>
+        <summary>حماية الخصوصية على الأجهزة المشتركة</summary>
+        <p>لا تحفظي كلمات المرور على أجهزة المعمل، وسجلي الخروج من حساباتك بعد الانتهاء، واحذفي الملفات المحلية حسب تعليمات المعمل.</p>
+      </details>
+    </section>
+
+    <section id="admin" class="section">
+      <h2 class="section-title">لوحة متابعة الأثر</h2>
+      <p class="section-sub">عرض تجريبي محلي مفتوح للتحكيم، وليس لوحة إدارة آمنة أو مشتركة.</p>
+
+      <div id="stats" class="grid"></div>
+
+      <div class="card">
+        <h3>الطلبات التجريبية</h3>
+        <div id="records"></div>
+        <div style="margin-top:14px">
+          <button class="btn btn-muted" onclick="if(confirm('حذف جميع البيانات التجريبية من هذا المتصفح؟')){localStorage.removeItem('adudDemo');render()} ">مسح البيانات التجريبية</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>مؤشرات قياس الأثر الفعلي</h3>
+        <p>عدد المستفيدات، نسبة حل المشكلات، تحسن المهارات الرقمية، رضا المستفيدات، وعدد الساعات التطوعية. تجمع هذه المؤشرات عند التطبيق الفعلي للمبادرة.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>عَضُد | العيادة الرقمية المدرسية — نموذج أولي مقترح بإشراف معلمات التقنية الرقمية</footer>
+
+  <script>
+    function data(){
+      try{return JSON.parse(localStorage.getItem('adudDemo')||'[]')}
+      catch{return []}
+    }
+
+    function save(a){localStorage.setItem('adudDemo', JSON.stringify(a))}
+
+    function show(id, btn){
+      document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active', s.id===id));
+      document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+      if(btn) btn.classList.add('active');
+      else {
+        const match=[...document.querySelectorAll('nav button')].find(b=>b.getAttribute('onclick')?.includes(`'${id}'`));
+        if(match) match.classList.add('active');
+      }
+      if(id==='admin') render();
+      window.scrollTo(0,0);
+    }
+
+    document.querySelectorAll('form').forEach(f=>f.addEventListener('submit',e=>{
+      e.preventDefault();
+      const a=data();
+      const v=Object.fromEntries(new FormData(f));
+      a.push({...v, type:f.dataset.type, id:Date.now(), done:false});
+      try{
+        save(a);
+        f.reset();
+        f.querySelector('.success').textContent='تم حفظ الطلب التجريبي في هذا المتصفح.';
+      }catch{
+        f.querySelector('.success').textContent='تعذر الحفظ المحلي.';
+      }
+    }));
+
+    function render(){
+      const a=data();
+      const stats=document.getElementById('stats');
+      stats.replaceChildren();
+      [
+        ['طلبات الدعم', a.filter(x=>x.type==='دعم').length],
+        ['طلبات التدريب', a.filter(x=>x.type==='تدريب').length],
+        ['طلبات التطوع', a.filter(x=>x.type==='تطوع').length],
+        ['طلبات الدعم المعالجة', a.filter(x=>x.type==='دعم'&&x.done).length]
+      ].forEach(([k,v])=>{
+        const c=document.createElement('div');
+        c.className='card';
+        const n=document.createElement('div');
+        n.className='stat';
+        n.textContent=v;
+        const t=document.createElement('div');
+        t.textContent=k;
+        c.append(n,t);
+        stats.append(c);
+      });
+
+      const r=document.getElementById('records');
+      r.replaceChildren();
+      if(!a.length){r.textContent='لا توجد طلبات تجريبية بعد.'; return}
+
+      a.forEach((x,i)=>{
+        const d=document.createElement('div');
+        d.className='record';
+        const t=document.createElement('p');
+        t.textContent=x.type+' | '+x.code+' | '+x.topic+' | '+(x.note||'')+' — '+(x.done?'تمت المعالجة':'قيد المتابعة');
+        const b=document.createElement('button');
+        b.className='btn btn-muted';
+        b.textContent=x.done ? 'إعادة للمتابعة' : 'تمت المعالجة';
+        b.onclick=()=>{
+          const z=data();
+          z[i].done=!z[i].done;
+          save(z);
+          render();
+        };
+        d.append(t,b);
+        r.append(d);
+      });
+    }
+  </script>
+</body>
+</html>
